@@ -1,0 +1,470 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #04021e, #10004c, #10004c);
+  color: #fff;
+  padding: 20px;
+}
+
+/* Sidebar */
+
+/* Make sidebar sticky */
+aside {
+  position: sticky;
+  top: 44px; /* distance from top of viewport */
+  align-self: start; /* ensures proper alignment in Bootstrap flex/grid */
+  height: fit-content; /* ensures it wraps content */
+}
+
+
+
+/* Sidebar container */
+aside.col-md-3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;                 /* full viewport height */
+  position: sticky;
+  top: 45px;
+  background: transparent;       /* no solid background */
+}
+
+/* Inner scrollable filter box */
+aside.col-md-3 .card {
+  width: 100%;
+  max-height: calc(100vh - 40px); /* 20px top + 20px bottom space */
+  margin-top: 20px;
+  margin-bottom: 30px;
+
+  overflow-y: auto;              /* scroll within box */
+  scrollbar-width: none;         /* hide scrollbar (Firefox) */
+  -ms-overflow-style: none;      /* hide scrollbar (Edge/IE) */
+  
+  background: rgba(255, 255, 255, 0.15); /* transparent but readable */
+  backdrop-filter: blur(12px);   /* glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  padding: 1rem;
+}
+
+/* Hide scrollbar (Chrome/Safari) */
+aside.col-md-3 .card::-webkit-scrollbar {
+  display: none;
+}
+
+/* Header styling */
+aside.col-md-3 .card-header {
+  font-weight: bold;
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, #ffffff, #0083b0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* makes gradient apply to text */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+
+/* Labels */
+aside .form-label {
+  color: #ffffff;  /* visible on transparent bg */
+  font-weight: 500;
+}
+
+/* Inputs & Selects */
+aside select.form-select,
+aside input.form-control {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #000;                      /* readable black text */
+  border-radius: 8px;
+}
+
+/* Dropdown options */
+aside select.form-select option {
+  background: #ffffff;
+  color: #000;
+}
+
+/* Amenities */
+.amenity-options .amenity {
+  display: inline-block;
+  margin: 4px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.amenity-options .amenity.selected {
+  background: #758ea9;
+  color: #fff;
+  border-color: #063261;
+}
+
+
+/* Make the Price and Area sliders longer */
+#priceSlider,
+#areaSlider {
+    width: 100%;        /* full width of parent container */
+    max-width: 500px;   /* optional: limit the maximum width */
+    height: 6px;        /* slider track thickness */
+    margin-top: 5px;    /* space above slider */
+}
+
+/* Style the slider thumb (the draggable circle) for WebKit browsers */
+#priceSlider::-webkit-slider-thumb,
+#areaSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #007bff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+
+/* Style the slider thumb for Firefox */
+#priceSlider::-moz-range-thumb,
+#areaSlider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #007bff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+
+
+
+
+
+
+
+
+/* Property Cards */
+.property-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.502);
+  background: #dbdbdb;
+}
+
+/* Property Thumbnail */
+.property-thumb {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+/* Card Body Text */
+.property-card .card-body h5 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #000000;
+}
+
+.property-card .card-text {
+  color: #aaa;
+}
+
+
+
+/* CTA Button */
+.property-card .btn {
+  background: linear-gradient(90deg, #889cff, #2b2677);
+  color: #fff;
+  border: none;
+  transition: background 0.25s ease;
+}
+
+.property-card .btn:hover {
+  background: linear-gradient(90deg, #2b2677, #889cff);
+}
+
+
+
+/* Message Seller Button */
+#messageSellerBtn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #889cff, #2b2677);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+#messageSellerBtn:hover {
+  background: linear-gradient(90deg, #2b2677, #889cff);
+  transform: translateY(-2px);
+}
+
+
+
+/* --- Modal Overlay --- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+/* --- Modal Box --- */
+.modal-content {
+  background: #ffffff;
+  color: #000;
+  border-radius: 20px;
+  padding: 0;
+  width: 650px;
+  max-width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.3s ease;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  scrollbar-width: none; /* Firefox */
+}
+
+.modal-content::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* --- Image Section --- */
+/* Modal Image */
+.modal-img-container {
+  text-align: center;  /* optional */
+  margin-bottom: 100px;
+}
+
+.modal-img {
+  display: block;      /* treat as block */
+  margin: 0 auto;      /* center horizontally */
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+
+
+
+
+
+/* --- Badge Container --- */
+.badge-container {
+  display: flex;             /* horizontal layout */
+  flex-wrap: wrap;           /* wrap to next line if needed */
+  gap: 6px;                  /* space between pills */
+  margin-top: 4px;
+}
+
+/* --- Individual Pills --- */
+.badge-container .badge {
+  display: inline-block;
+  padding: var(--badge-padding, 0.35em 0.75em);  /* pill size */
+  font-size: var(--badge-font-size, 0.85rem);     /* text size */
+  font-weight: 500;
+  border-radius: var(--badge-radius, 50rem);      /* pill shape */
+  white-space: nowrap;
+  background-color: var(--badge-bg, #6c757d);    /* background color */
+  color: var(--badge-color, #fff);              /* text color */
+  cursor: default;
+  transition: background-color 0.25s ease;
+}
+
+/* Optional: hover effect */
+.badge-container .badge:hover {
+  background-color: var(--badge-bg-hover, #5a6268);
+}
+
+/* Optional horizontal scroll */
+.badge-container.scrollable {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding-bottom: 4px;
+}
+
+
+
+
+
+.favorite-heart {
+  position: absolute;
+  top: 5px;
+  right: 20px;
+  font-size: 2.5rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.3s;
+  z-index: 10;
+}
+.favorite-heart.favorited {
+  color: red;
+}
+
+
+
+
+
+/* --- Info Section --- */
+.modal-info {
+  padding: 1.8rem;
+}
+
+.modal-info h4 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* --- Close Button --- */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #444;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* --- Animation --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+
+
+
+
+
+/* Pagination */
+.pagination {
+    margin-left: 420px;  /* push 50px from left */
+}
+
+.pagination .page-item .page-link {
+    color: #493fca;
+    font-weight: bold;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #493fca;
+    color: #fff;
+    border-color: #493fca;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .property-thumb {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .property-thumb {
+    height: 150px;
+  }
+  aside {
+    margin-bottom: 20px;
+  }
+}
+
+
+/* Container for buttons */
+.btn-home-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px; /* space between buttons */
+}
+
+/* Buttons */
+.btn-home {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #889cff, #2b2677);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-home:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, #2b2677, #889cff);
+    color: #fff;
+}
+
+
+
+
+
+.amenity-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.amenity {
+  background-color: #6c757d;
+  color: white;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.amenity:hover {
+  background-color: #5a6268;
+}
+
+.amenity.selected {
+  background-color: #007bff;
+}

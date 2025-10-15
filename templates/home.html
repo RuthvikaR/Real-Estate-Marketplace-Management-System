@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+
+
+<body>
+  <div class="btn-home-container">
+    <a href="{{ url_for('login') }}" class="btn-home"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+  
+
+  <!-- Video Background -->
+    <video class="bg-video" autoplay muted loop>
+      <source src="{{ url_for('static', filename='videos/realestatebg.mp4') }}" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+  <header>
+    <!-- Dynamic Role Title -->
+    <h1 class="dashboard-title">
+      {% if session['user_role'] == 'admin' %}
+        Admin Dashboard
+      {% elif session['user_role'] == 'buyer' %}
+        Buyer Dashboard
+      {% elif session['user_role'] == 'seller' %}
+        Seller Dashboard
+      {% else %}
+        Dashboard
+      {% endif %}
+    </h1>
+    <h2 class="welcome-message">
+      {% if session['user_role'] == 'admin' %}
+        Welcome, <strong>Admin</strong>!
+      {% else %}
+        Welcome, <strong>{{ session['user_name'] }}</strong>!
+      {% endif %}
+    </h2>
+    <p class="subtitle">Choose a feature to explore</p>
+
+  </header>
+
+  <main>
+    <div class="card-grid">
+
+      <!-- Buyer Features -->
+      {% if 'buyer' in session['user_role'] %}
+      <a href="{{ url_for('property_listings') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-list"></i></div>
+        <p>Property Listings</p>
+      </a>
+      <a href="{{ url_for('select_city') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-map-marked-alt"></i></div>
+        <p>Interactive Property Map</p>
+      </a>
+      <a href="{{ url_for('favorited_properties') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-heart"></i></div>
+        <p>Favorited Properties</p>
+      </a>
+      <a href="{{ url_for('compare_properties') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-balance-scale"></i></div>
+        <p>Compare Properties</p>
+      </a>
+      <a href="{{ url_for('buyer_messages') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-comments"></i></div>
+        <p>Messages</p>
+      </a>
+      <a href="{{ url_for('buyer_profile') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-user-cog"></i></div>
+        <p>Profile & Settings</p>
+      </a>
+      {% endif %}
+
+      <!-- Seller Features -->
+      {% if 'seller' in session['user_role'] %}
+      <a href="{{ url_for('manage_listings') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-plus-circle"></i></div>
+        <p>Add / Manage Listings</p>
+      </a>
+      <a href="{{ url_for('property_listings') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-building"></i></div>
+        <p>Property Listings</p>
+      </a>
+      <a href="{{ url_for('select_city') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-map-marked-alt"></i></div>
+        <p>Interactive Property Map</p>
+      </a>
+      <a href="{{ url_for('interested_buyers') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-users"></i></div>
+        <p>Interested Buyers</p>
+      </a>
+      <a href="{{ url_for('seller_messages') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-comments"></i></div>
+        <p>Messages</p>
+      </a>
+      <a href="{{ url_for('seller_profile') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-user-cog"></i></div>
+        <p>Profile & Settings</p>
+      </a>
+      {% endif %}
+
+      <!-- Admin Features -->
+      {% if session['user_role'] == 'admin' %}
+      <a href="{{ url_for('user_approvals') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-user-check"></i></div>
+        <p>User Approvals</p>
+      </a>
+      <a href="{{ url_for('property_approvals') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-home"></i></div>
+        <p>Property Approvals</p>
+      </a>
+      <a href="{{ url_for('select_analytics') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-chart-line"></i></div>
+        <p>Analytics Dashboard</p>
+      </a>
+      <a href="{{ url_for('admin_profile') }}" class="card">
+        <div class="icon-circle"><i class="fas fa-user-cog"></i></div>
+        <p>Profile & Settings</p>
+      </a>
+      {% endif %}
+
+
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+:root {
+  --bg: #0f0f10;       /* near-black background */
+  --fg: #ffffff;       /* light gray text */
+  --muted: #cecece;    /* muted text */
+  --accent: #f0f0f0;   /* CTA hover/contrast */
+  --card: #18181a;     /* form background */
+  --ring: #2a2a2d;     /* borders */
+}
+
+/* Video background */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills screen without distortion */
+  z-index: -1;       /* behind everything */
+}
+
+/* Optional: dark overlay for readability */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* semi-transparent black */
+  z-index: 0; /* behind content but above video */
+}
+
+/* Ensure card stays above overlay and video */
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+body.bg-light {
+  background-color: var(--bg) !important;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* align to top instead of center */
+  padding: 40px 0;         /* give space from top/bottom */
+  min-height: 100vh;       /* allow content to grow */
+  overflow-y: auto;        /* enable vertical scrolling */
+}
+
+
+/* Card styling */
+.card {
+  background-color: var(--card) !important;
+  border: 1px solid var(--ring) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5) !important;
+  color: var(--fg) !important;
+}
+
+.card h4 {
+  color: var(--fg);
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Form labels */
+.form-label {
+  color: var(--muted) !important;
+  font-size: 14px;
+}
+
+/* Input fields */
+.form-control {
+  background-color: var(--bg) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--ring) !important;
+  border-radius: 6px !important;
+  font-size: 15px !important;
+}
+
+.form-control:focus {
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+/* Input group icons (eye toggle) */
+.input-group-text {
+  background-color: var(--card) !important;
+  border: 1px solid var(--ring) !important;
+  color: var(--muted) !important;
+}
+
+/* Button */
+.btn-success {
+  background-color: var(--fg) !important;
+  border: none !important;
+  color: var(--bg) !important;
+  font-weight: bold !important;
+  font-size: 16px !important;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-success:hover {
+  background-color: var(--accent) !important;
+  color: var(--bg) !important;
+}
+
+/* Login link */
+.text-center a {
+  color: var(--fg) !important;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.text-center a:hover {
+  text-decoration: underline;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 6px !important;
+  font-size: 14px !important;
+}
+
+
+
+
+/* For Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: none; /* hides scrollbar */
+}
+
+/* For IE/Edge (legacy) */
+html {
+  -ms-overflow-style: none;
+}

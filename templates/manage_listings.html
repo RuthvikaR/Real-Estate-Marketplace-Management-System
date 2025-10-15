@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Listings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/manage_listings.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+</head>
+<body>
+  <div class="btn-home-container">
+  <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+</div>
+  
+  <div class="seller-container">
+    <div class="header">
+      <h1>Your Listings</h1>
+      <button id="addListingBtn" onclick="toggleForm()">+ Add Listing</button>
+    </div>
+
+    <!-- Add Listing Form -->
+    <form id="addListingForm" method="POST" class="add-property-form" style="display:none;">
+      <div class="form-grid">
+        <input type="text" name="prop_name" placeholder="Property Name" required>
+
+        <!-- Auto-suggest inputs -->
+        <input list="propertyTypeList" name="property_type" placeholder="Property Type" required>
+        <datalist id="propertyTypeList">
+          {% for pt in property_types %}<option value="{{ pt }}"></option>{% endfor %}
+        </datalist>
+
+        <input list="cityList" name="city" placeholder="City" required>
+        <datalist id="cityList">
+          {% for c in cities %}<option value="{{ c }}"></option>{% endfor %}
+        </datalist>
+
+        <input list="locationList" name="location" placeholder="Location" required>
+        <datalist id="locationList">
+          {% for l in locations %}<option value="{{ l }}"></option>{% endfor %}
+        </datalist>
+
+        <input type="number" name="bedroom_num" placeholder="Bedrooms" required>
+        <input type="number" name="bathroom_num" placeholder="Bathrooms" required>
+        <input type="number" name="balcony_num" placeholder="Balconies">
+        <input type="number" name="floor_num" placeholder="Floor Number">
+        <input type="number" name="total_floor" placeholder="Total Floors">
+        <input type="number" name="min_price_lakh" placeholder="Min Price (Lakh)" required>
+        <input type="number" name="max_price_lakh" placeholder="Max Price (Lakh)" required>
+        <input type="number" name="min_area_sqft" placeholder="Min Area (Sqft)" required>
+        <input type="number" name="max_area_sqft" placeholder="Max Area (Sqft)" required>
+
+        <select name="owntype" required>
+          <option value="">Select Ownership</option>
+          {% for o in ownerships %}<option value="{{ o.id }}">{{ o.label }}</option>{% endfor %}
+        </select>
+
+        <select name="age" required>
+          <option value="">Select Property Age</option>
+          {% for a in ages %}<option value="{{ a.id }}">{{ a.label }}</option>{% endfor %}
+        </select>
+
+        <select name="furnish" required>
+          <option value="">Select Furnishing</option>
+          {% for f in furnishes %}<option value="{{ f.id }}">{{ f.label }}</option>{% endfor %}
+        </select>
+
+        <!-- Amenities -->
+        <div class="amenities-section">
+          <label><strong>Amenities:</strong></label>
+          <div class="amenity-list">
+            {% for am in amenities %}
+              <label class="amenity-item">
+                <input type="checkbox" name="amenities" value="{{ am.id }}"> {{ am.label }}
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Secondary Tags -->
+        <div class="amenities-section">
+          <label><strong>Secondary Tags:</strong></label>
+          <div class="amenity-list">
+            {% for tag in secondary_tag_options %}
+              <label class="amenity-item">
+                <input type="checkbox" name="secondary_tags" value="{{ tag }}"> {{ tag }}
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <button type="submit">Submit for Approval</button>
+      </div>
+    </form>
+
+    <hr>
+
+  
+
+    {% if properties|length == 0 %}
+      <p class="no-listings">Your property listings will appear here.</p>
+    {% else %}
+      <table class="seller-table">
+        <tr>
+          <th>Name</th>
+          <th>City</th>
+          <th>Type</th>
+          <th>Price Range (Lakh)</th>
+          <th>Area Range (Sqft)</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+
+        {% for p in properties %}
+        <tr>
+          <td>{{ p.prop_name }}</td>
+          <td>{{ p.city }}</td>
+          <td>{{ p.property_type }}</td>
+          <td>{{ p.min_price_lakh }} - {{ p.max_price_lakh }}</td>
+          <td>{{ p.min_area_sqft }} - {{ p.max_area_sqft }}</td>
+          <td>{{ p.approval_status }}</td>
+          <td>
+            <button class="edit-btn" onclick="toggleEditForm({{ p.property_id }})">Edit</button>
+            {% if p.approval_status != 'Sold' %}
+              <button class="edit-btn sold-btn" data-id="{{ p.property_id }}" style="background:green;" onclick="markSold(this)">Mark as Sold</button>
+            {% else %}
+              <span style="color: red;">Sold</span>
+            {% endif %}
+          </td>
+
+        </tr>
+
+        <!-- Inline Edit Form Row -->
+        <tr id="editFormRow-{{ p.property_id }}" class="edit-form-row" style="display:none;">
+          <td colspan="7">
+            <form method="POST" action="{{ url_for('edit_listing_inline', property_id=p.property_id) }}">
+              <div class="form-grid">
+                <input type="text" name="prop_name" value="{{ p.prop_name }}" required>
+                <input list="propertyTypeList" name="property_type" value="{{ p.property_type }}" required>
+                <input list="cityList" name="city" value="{{ p.city }}" required>
+                <input list="locationList" name="location" value="{{ p.location }}" required>
+                <input type="number" name="bedroom_num" value="{{ p.bedroom_num }}" required>
+                <input type="number" name="bathroom_num" value="{{ p.bathroom_num }}" required>
+                <input type="number" name="balcony_num" value="{{ p.balcony_num }}">
+                <input type="number" name="floor_num" value="{{ p.floor_num }}">
+                <input type="number" name="total_floor" value="{{ p.total_floor }}">
+                <input type="number" name="min_price_lakh" value="{{ p.min_price_lakh }}" required>
+                <input type="number" name="max_price_lakh" value="{{ p.max_price_lakh }}" required>
+                <input type="number" name="min_area_sqft" value="{{ p.min_area_sqft }}" required>
+                <input type="number" name="max_area_sqft" value="{{ p.max_area_sqft }}" required>
+
+                <select name="owntype" required>
+                  {% for o in ownerships %}
+                    <option value="{{ o.id }}" {% if o.id == p.owntype %}selected{% endif %}>{{ o.label }}</option>
+                  {% endfor %}
+                </select>
+
+                <select name="age" required>
+                  {% for a in ages %}
+                    <option value="{{ a.id }}" {% if a.id == p.age %}selected{% endif %}>{{ a.label }}</option>
+                  {% endfor %}
+                </select>
+
+                <select name="furnish" required>
+                  {% for f in furnishes %}
+                    <option value="{{ f.id }}" {% if f.id == p.furnish %}selected{% endif %}>{{ f.label }}</option>
+                  {% endfor %}
+                </select>
+
+                <!-- Amenities -->
+                <div class="amenities-section">
+                  {% for am in amenities %}
+                    <label>
+                      <input type="checkbox" name="amenities" value="{{ am.id }}" {% if am.id|string in p.amenities.split(',') %}checked{% endif %}>
+                      {{ am.label }}
+                    </label>
+                  {% endfor %}
+                </div>
+
+                <!-- Secondary Tags -->
+                <div class="amenities-section">
+                  {% for tag in secondary_tag_options %}
+                    <label>
+                      <input type="checkbox" name="secondary_tags" value="{{ tag }}" {% if tag in p.secondary_tags.split(',') %}checked{% endif %}>
+                      {{ tag }}
+                    </label>
+                  {% endfor %}
+                </div>
+
+                <button type="submit">Update</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+
+  <script>
+    function toggleForm() {
+      const form = document.getElementById("addListingForm");
+      form.style.display = (form.style.display === "none") ? "block" : "none";
+    }
+
+    function toggleEditForm(propertyId) {
+      const row = document.getElementById(`editFormRow-${propertyId}`);
+      row.style.display = (row.style.display === "none") ? "table-row" : "none";
+    }
+  </script>
+
+  <script>
+  function markSold(btn) {
+      const propertyId = btn.getAttribute("data-id");
+
+      fetch(`/mark_sold/${propertyId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+      })
+      .then(response => response.json())
+      .then(data => {
+          if (data.success) {
+              btn.style.background = "red";
+              btn.textContent = "Sold";
+              btn.disabled = true; // Optional: prevent clicking again
+          } else {
+              alert(data.message);
+          }
+      })
+      .catch(err => {
+          console.error(err);
+          alert("Something went wrong!");
+      });
+  }
+  </script>
+
+</body>
+</html>

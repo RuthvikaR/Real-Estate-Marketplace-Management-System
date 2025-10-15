@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/interested_buyers.css') }}">
+</head>
+
+<body>
+  <div class="btn-home-container">
+  <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+</div>
+  
+  <div class="container">
+    <h3 class="mb-4">Interested Buyers</h3>
+
+    {% if interested %}
+      {% for prop, buyers in interested.items() %}
+        <div class="card mb-3 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ prop.prop_name }} (Property #{{ prop.property_id }})</h5>
+            <p class="card-text text-muted">{{ prop.location }} | {{ prop.city }}</p>
+
+            {% if buyers %}
+              <ul>
+                {% for buyer in buyers %}
+                  <li>{{ buyer.full_name }} — {{ buyer.email }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>No buyers have favorited this property yet.</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>You have not listed any properties yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

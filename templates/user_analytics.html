@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Analytics</title>
+<!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/user_analytics.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body { font-family: Arial; margin: 20px; }
+img { margin: 20px 0; max-width: 100%; border: 1px solid #ddd; border-radius: 8px; }
+.card { display:inline-block; margin:10px; padding:15px; border:1px solid #ddd; border-radius:8px; }
+</style>
+</head>
+<body>
+    <div class="btn-home-container">
+        <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="{{ url_for('select_analytics') }}" class="btn-home"><i class="fa-solid fa-chart-line"></i> Select Analytics</a>
+    </div>
+  
+<h1>User Analytics Dashboard</h1>
+
+<div class="card">
+    <h3>Percentage of Buyers with Complete Profile</h3>
+    <p>{{ complete_percentage }}%</p>
+</div>
+
+<h2>Users by Role</h2>
+<img src="{{ url_for('static', filename='analytics/users/users_by_role.png') }}" alt="Users by Role">
+
+<h2>Approved vs Unapproved</h2>
+<img src="{{ url_for('static', filename='analytics/users/approved_vs_unapproved.png') }}" alt="Approved vs Unapproved">
+
+<h2>Buyers per City</h2>
+<img src="{{ url_for('static', filename='analytics/users/buyers_per_city.png') }}" alt="Buyers per City">
+
+<h2>Top Buyers (Messages Sent)</h2>
+<img src="{{ url_for('static', filename='analytics/users/top_buyers_messages.png') }}" alt="Top Buyers Messages">
+
+<h2>Top Sellers (Properties Listed)</h2>
+<img src="{{ url_for('static', filename='analytics/users/top_sellers_properties.png') }}" alt="Top Sellers Properties">
+</body>
+</html>

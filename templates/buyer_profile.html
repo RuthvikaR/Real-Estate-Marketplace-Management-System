@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buyer Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/buyer_profile.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Fixed Home Button -->
+<div class="btn-home-container">
+  <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="{{ url_for('login') }}" class="btn-home"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</div>
+
+<div class="container py-5">
+
+  <!-- Buyer Card -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header text-white text-center" style="background: linear-gradient(90deg, #0083b0, #00b4db);">
+      <h4 class="mb-0"><i class="fa-solid fa-user"></i> Buyer Profile</h4>
+    </div>
+    <div class="card-body text-center">
+
+      <!-- Placeholder Avatar -->
+      <div class="admin-avatar-placeholder mb-3">
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <h5 class="fw-bold">{{ user.full_name }}</h5>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Phone:</strong> {{ user.phone or 'Not added' }}</p>
+      <p><strong>Budget:</strong> ₹{{ profile.budget or 'Not specified' }}</p>
+      <p><strong>Purpose:</strong> {{ profile.purpose or 'N/A' }}</p>
+      <p><strong>Preferred Location:</strong> {{ profile.location or 'N/A' }}</p>
+
+      <a href="{{ url_for('settings') }}" class="btn btn-secondary mt-3">
+        <i class="fa-solid fa-gear"></i> Edit Preferences
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+      <!-- View Analytics -->
+      <div class="col-md-4">
+        <a href="{{ url_for('favorited_properties') }}" class="text-decoration-none">
+          <div class="action-card p-4 text-center">
+            <i class="fa-solid fa-heart fa-2x mb-3"></i>
+            <h6>Favorited Properties</h6>
+            <p class="small">View and manage your favorited listings.</p>
+          </div>
+        </a>
+      </div>
+  </div>
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,218 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+/* Video background */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills screen without distortion */
+  z-index: -1000;       /* behind everything */
+}
+
+
+/* Make the background image cover the entire page */
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ensures it covers the entire screen */
+    z-index: -1000; /* puts it behind all content */
+}
+
+/* Optional: add a slight overlay for readability */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* dark overlay */
+    z-index: -100;
+}
+
+
+/* Body */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #0d0d0d, #1a1a1a, #15224e);
+  color: #fff;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+  background: linear-gradient(90deg, #889cff, #493fca);
+  
+  /* Standard property */
+  background-clip: text;
+
+  /* Vendor prefix (for Chrome, Safari, Edge) */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin: 40px 0;
+}
+
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #aaa;
+}
+
+/* Card grid full-page spread */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1400px;
+  padding: 20px;
+}
+
+/* Card */
+.card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  background: #2d2d2d;
+}
+
+/* Icon circle */
+.icon-circle {
+  background: rgba(255,255,255,0.07);
+  padding: 25px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card i {
+  font-size: 2.2rem;
+  color: #ccc;
+  transition: color 0.25s ease;
+}
+
+.card:hover i {
+  color: #3d35af;
+}
+
+/* Card text */
+.card p {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .dashboard-title {
+    font-size: 2.3rem;
+  }
+  .card p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    margin: 30px 0;
+  }
+  .card {
+    padding: 30px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-title {
+    font-size: 2rem;
+  }
+  .card-grid {
+    gap: 1.5rem;
+  }
+  .card {
+    padding: 25px 10px;
+  }
+  .card i {
+    font-size: 1.8rem;
+  }
+}
+
+
+/* View Details button */
+.btn-view {
+  background: #17a2b8;
+  color: #fff;
+  margin-right: 5px;
+}
+
+.btn-view:hover {
+  background: #138496;
+}
+
+
+
+
+
+/* Container for buttons */
+.btn-home-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px; /* space between buttons */
+}
+
+/* Buttons */
+.btn-home {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #889cff, #2b2677);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-home:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, #2b2677, #889cff);
+    color: #fff;
+}

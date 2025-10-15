@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Properties | Real Estate Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/property_listings.css') }}">
+</head>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const citySelect = document.getElementById("city");
+  const locationSelect = document.getElementById("location");
+
+  citySelect.addEventListener("change", function() {
+    const selectedCity = this.value;
+
+    // Fetch locations dynamically
+    fetch(`/get_locations?city=${selectedCity}`)
+      .then(response => response.json())
+      .then(data => {
+        locationSelect.innerHTML = '<option value="">All Locations</option>';
+        data.locations.forEach(loc => {
+          const opt = document.createElement("option");
+          opt.value = loc;
+          opt.textContent = loc;
+          locationSelect.appendChild(opt);
+        });
+
+        // Auto-submit form after city change
+        this.form.submit();
+      });
+  });
+});
+</script>
+
+
+
+<body>   
+
+<div class="btn-home-container">
+    <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="{{ url_for('favorited_properties') }}" class="btn-home"><i class="fa-solid fa-heart"></i> Favorited Properties</a>
+</div>
+
+
+
+<div class="container-fluid py-4">
+  <div class="row">
+    
+
+    <!-- Sidebar Filters -->
+    <aside class="col-md-3 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          Filters
+        </div>
+        <div class="card-body">
+
+          <form method="get" id="filterForm">
+
+            <!-- City Filter -->
+            <div class="mb-3">
+              <label for="city" class="form-label">City</label>
+              <select name="city" id="city" class="form-select" onchange="this.form.submit()">
+                <option value="">All Cities</option>
+                {% for city in cities %}
+                  <option value="{{ city }}" {% if selected_city == city %}selected{% endif %}>{{ city }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Location Filter -->
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <select name="location" id="location" class="form-select" onchange="this.form.submit()">
+                <option value="">All Locations</option>
+                {% for loc in locations %}
+                  <option value="{{ loc }}" {% if selected_location == loc %}selected{% endif %}>{{ loc }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Search Property by Name -->
+            <div class="mb-3 position-relative">
+              <label for="search_name" class="form-label">Search by Name</label>
+              <input type="text" name="search_name" id="search_name" class="form-control" placeholder="Enter property name" value="{{ search_name if search_name else '' }}" autocomplete="off">
+              <ul id="search_suggestions" class="list-group position-absolute w-100" style="z-index:1000;"></ul>
+            </div>
+
+            <!-- Ownership Type -->
+            <div class="mb-3">
+                <label for="ownership" class="form-label">Ownership</label>
+                <select name="ownership" id="ownership" class="form-select" onchange="this.form.submit()">
+                    <option value="">All</option>
+                    {% for o in ownerships %}
+                        <option value="{{ o.id }}" 
+                            {% if selected_ownership and selected_ownership|int == o.id %}selected{% endif %}>
+                            {{ o.label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+            <!-- Property Type -->
+            <div class="mb-3">
+                <label for="property_type" class="form-label">Property Type</label>
+                <select name="property_type" id="property_type" class="form-select" onchange="this.form.submit()">
+                    <option value="">Any</option>
+                    {% for pt in property_types %}
+                        <option value="{{ pt }}" {% if selected_property_type == pt %}selected{% endif %}>{{ pt }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Bathrooms -->
+            <div class="mb-3">
+                <label for="bathroom" class="form-label">Bathrooms</label>
+                <select name="bathroom" id="bathroom" class="form-select" onchange="this.form.submit()">
+                    <option value="">Any</option>
+                    {% for b in bathrooms %}
+                        <option value="{{ b }}" {% if selected_bathroom == b %}selected{% endif %}>{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Bedrooms -->
+            <div class="mb-3">
+                <label for="bedroom" class="form-label">Bedrooms</label>
+                <select name="bedroom" id="bedroom" class="form-select" onchange="this.form.submit()">
+                    <option value="">Any</option>
+                    {% for b in bedrooms %}
+                        <option value="{{ b }}" {% if selected_bedroom == b %}selected{% endif %}>{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Balcony -->
+            <div class="mb-3">
+                <label for="balcony" class="form-label">Balcony</label>
+                <select name="balcony" id="balcony" class="form-select" onchange="this.form.submit()">
+                    <option value="">Any</option>
+                    {% for b in balconies %}
+                        <option value="{{ b }}" {% if selected_balcony == b %}selected{% endif %}>{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Status -->
+            <div class="mb-3">
+                <label for="status" class="form-label">Status</label>
+                <select name="status" id="status" class="form-select" onchange="this.form.submit()">
+                    <option value="">Any</option>
+                    {% for s in statuses %}
+                        <option value="{{ s }}" {% if selected_status == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+            <!-- Amenities -->
+            <div class="filter-section mb-3">
+              <label><strong>Amenities:</strong></label>
+              <div class="amenity-options">
+                {% for amenity in amenities %}
+                  <span class="amenity {% if amenity.id in selected_amenities %}selected{% endif %}"
+                        data-value="{{ amenity.id }}">
+                    {{ amenity.label }}
+                  </span>
+                {% endfor %}
+              </div>
+
+              <!-- Apply Button -->
+              <button type="button" id="applyAmenities" class="btn btn-primary mt-2">
+                Apply Amenities
+              </button>
+            </div>
+
+
+            <!-- Age of Property -->
+            <div class="mb-3">
+              <label for="age" class="form-label">Age of Property</label>
+              <select name="age" id="age" class="form-control" onchange="this.form.submit()">
+                <option value="">All</option> <!-- default option -->
+                {% for age in ages %}
+                  <option value="{{ age.id }}" {% if selected_age|int == age.id %}selected{% endif %}>
+                    {{ age.label }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            
+
+            <!-- Price & Area Filters -->
+            <div class="filter-section mb-3">
+              <label><strong>Price & Area:</strong></label>
+
+              <div class="filter-box mb-2">
+                  <label>Price (Lakh): </label>
+                  <input type="number" id="priceInput" value="{{ applied_max_price }}" min="{{ min_price }}" max="{{ max_price }}">
+                  <input type="range" id="priceSlider" min="0" max="1000" value="{{ valueToSlider(applied_max_price, min_price, max_price, 2) }}">
+                  <span id="priceValue">{{ applied_max_price }}</span>
+              </div>
+
+              <div class="filter-box mb-2">
+                  <label>Area (Sqft): </label>
+                  <input type="number" id="areaInput" value="{{ applied_max_area }}" min="{{ min_area }}" max="{{ max_area }}">
+                  <input type="range" id="areaSlider" min="0" max="1000" value="{{ valueToSlider(applied_max_area, min_area, max_area, 3) }}">
+                  <span id="areaValue">{{ applied_max_area }}</span>
+              </div>
+
+
+              <!-- Apply Button -->
+              <button type="button" id="applyPriceAreaFilter" class="btn btn-primary mt-2">
+                Apply Price & Area Filter
+              </button>
+            </div>
+
+
+
+            <input type="hidden" name="page" value="1">
+
+          </form>
+        </div>
+      </div>
+    </aside>
+
+
+    <!-- Property Listings -->
+    <main class="col-md-9">
+      <h3 class="mb-4">Available Properties</h3>
+
+
+
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+              <form id="limitForm" method="get">
+                  <!-- Keep other query params -->
+                  <input type="hidden" name="page" value="{{ page }}">
+                  <input type="hidden" name="city" value="{{ selected_city }}">
+                  <input type="hidden" name="location" value="{{ selected_location }}">
+                  <input type="hidden" name="search_name" value="{{ search_name }}">
+                  <input type="hidden" name="ownership" value="{{ selected_ownership }}">
+                  <input type="hidden" name="property_type" value="{{ selected_property_type }}">
+                  <input type="hidden" name="bathroom" value="{{ selected_bathroom }}">
+                  <input type="hidden" name="bedroom" value="{{ selected_bedroom }}">
+                  <input type="hidden" name="balcony" value="{{ selected_balcony }}">
+                  <input type="hidden" name="status" value="{{ selected_status }}">
+                  <input type="hidden" name="age" value="{{ selected_age }}">
+              </form>
+          </div>
+      </div>
+
+
+
+
+      {% for prop in properties %}
+        <div class="card mb-3 shadow-sm property-card position-relative">
+          <!-- Heart Icon -->
+          <span class="favorite-heart" data-id="{{ prop.property_id }}">&#9829;</span>
+
+          <div class="row g-0">
+            <!-- Left: Thumbnail -->
+            <div class="col-md-2">
+              {% set images = ['img1.png', 'img2.png', 'img3.png', 'img4.png', 'img5.png'] %}
+              {% set img_file = images | random %}
+              <img src="{{ url_for('static', filename='images/' ~ img_file) }}"
+                  alt="Property Image"
+                  class="property-thumb">
+            </div>
+
+            <!-- Right: Details -->
+            <div class="col-md-10">
+              <div class="card-body">
+                <h5 class="card-title">#{{ prop.property_id }} | {{ prop.prop_name }}</h5>
+                <p class="card-text text-muted mb-1">
+                  {{ prop.property_type }} | {{ prop.location }} | {{ prop.city }}
+                </p>
+
+                <div class="row mb-2">
+                  <div class="col-md-6">
+                    <strong>Price (Min–Max)</strong><br>
+                    ₹{{ prop.min_price_lakh }} – {{ prop.max_price_lakh }} Lakh
+                  </div>
+                  <div class="col-md-6">
+                    <strong>Area (Min–Max)</strong><br>
+                    {{ prop.min_area_sqft }} – {{ prop.max_area_sqft }} sqft
+                  </div>
+                </div>
+
+                {% if prop.secondary_tags_list() %}
+                  <div class="mb-2">
+                    <strong>Tags:</strong>
+                    {% for tag in prop.secondary_tags_list() %}
+                      <span class="badge bg-secondary">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                
+                {% set images = ['img1.png', 'img2.png', 'img3.png', 'img4.png', 'img5.png'] %}
+                {% set img_file = images | random %}
+                <button class="btn btn-primary btn-sm view-details"
+                        data-id="{{ prop.property_id }}"
+                        data-name="{{ prop.prop_name }}"
+                        data-type="{{ prop.property_type }}"
+                        data-city="{{ prop.city }}"
+                        data-location="{{ prop.location }}"
+                        data-bed="{{ prop.bedroom_num }}"
+                        data-bath="{{ prop.bathroom_num }}"
+                        data-balcony="{{ prop.balcony_num }}"
+                        data-floor="{{ prop.floor_num }}"
+                        data-totalfloor="{{ prop.total_floor }}"
+                        data-price="{{ prop.min_price_lakh }} - {{ prop.max_price_lakh }}"
+                        data-area="{{ prop.min_area_sqft }} - {{ prop.max_area_sqft }}"
+                        data-age="{{ prop.property_age.label if prop.property_age else 'N/A' }}"
+                        data-furnish="{{ prop.property_furnish.label if prop.property_furnish else 'N/A' }}"
+                        data-ownership="{{ prop.ownership.label if prop.ownership else 'N/A' }}"
+                        data-amenities="{{ ', '.join(prop.amenity_labels()) if prop.amenity_labels() else 'N/A' }}"
+                        data-img="{{ url_for('static', filename='images/' ~ img_file) }}"
+                        data-tags="{{ ', '.join(prop.secondary_tags_list()) if prop.secondary_tags_list() else 'N/A' }}">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </main>
+
+    <!-- 🩵 POPUP MODAL -->
+    <div id="propertyModal" class="modal-overlay">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+
+        <!-- Property Info -->
+        <div class="modal-info">
+          <h4 id="modalTitle"></h4>
+          <img id="modalImg" src="" alt="Property Image" class="modal-img">
+            {% if user_role in ['buyer', 'both'] %}
+              <a id="messageSellerBtn" href="#" class="btn btn-primary">
+                Message Seller
+              </a>
+            {% endif %}       
+          <p><strong>Type:</strong> <span id="modalType"></span></p>
+          <p><strong>City:</strong> <span id="modalCity"></span></p>
+          <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+          <p><strong>Ownership:</strong> <span id="modalOwnership"></span></p>
+          <p><strong>Furnishing:</strong> <span id="modalFurnish"></span></p>
+          <p><strong>Age:</strong> <span id="modalAge"></span></p>
+          <p><strong>Bedrooms:</strong> <span id="modalBed"></span></p>
+          <p><strong>Bathrooms:</strong> <span id="modalBath"></span></p>
+          <p><strong>Balconies:</strong> <span id="modalBalcony"></span></p>
+          <p><strong>Floor:</strong> <span id="modalFloor"></span> / <span id="modalTotalFloor"></span></p>
+          <p><strong>Price Range:</strong> ₹<span id="modalPrice"></span> Lakh</p>
+          <p><strong>Area Range:</strong> <span id="modalArea"></span> sqft</p>
+          
+          <p><strong>Amenities:</strong> 
+            <span id="modalAmenities" class="badge-container"></span>
+          </p>
+          
+          <p><strong>Tags:</strong> 
+            <span id="modalTags" class="badge-container"></span>
+          </p>
+
+          <hr>
+          <h5>Description</h5>
+          <p>Description of the property.</p>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <nav aria-label="Property pagination">
+      <ul class="pagination justify-content-center">
+
+        <!-- Previous -->
+        <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+          <a class="page-link" href="{{ url_for('property_listings', page=page-1, limit=limit, city=selected_city, location=selected_location, search_name=search_name, ownership=selected_ownership, property_type=selected_property_type, bathroom=selected_bathroom, bedroom=selected_bedroom, balcony=selected_balcony, status=selected_status, age=selected_age) }}">
+            &laquo; Previous
+          </a>
+        </li>
+
+        <!-- Page numbers -->
+        {% for p in range(1, total_pages + 1) %}
+          {% if total_pages <= 10 or (p <= 2 or p > total_pages - 2 or (p >= page-2 and p <= page+2)) %}
+            <li class="page-item {% if p == page %}active{% endif %}">
+              <a class="page-link" href="{{ url_for('property_listings', page=p, limit=limit, city=selected_city, location=selected_location, search_name=search_name, ownership=selected_ownership, property_type=selected_property_type, bathroom=selected_bathroom, bedroom=selected_bedroom, balcony=selected_balcony, status=selected_status, age=selected_age) }}">
+                {{ p }}
+              </a>
+            </li>
+          {% elif p == 3 and page > 5 %}
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+          {% elif p == total_pages-2 and page < total_pages-4 %}
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+          {% endif %}
+        {% endfor %}
+
+        <!-- Next -->
+        <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+          <a class="page-link" href="{{ url_for('property_listings', page=page+1, limit=limit, city=selected_city, location=selected_location, search_name=search_name, ownership=selected_ownership, property_type=selected_property_type, bathroom=selected_bathroom, bedroom=selected_bedroom, balcony=selected_balcony, status=selected_status, age=selected_age) }}">
+            Next &raquo;
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+
+
+
+
+
+
+
+    
+
+
+    <!-- 💫 Modal Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const modal = document.getElementById("propertyModal");
+        const closeBtn = modal.querySelector(".close-btn");
+        const modalImg = document.getElementById("modalImg");
+
+        document.querySelectorAll(".view-details").forEach(button => {
+          button.addEventListener("click", () => {
+            document.getElementById("modalTitle").textContent = `#${button.dataset.id} | ${button.dataset.name}`;
+            document.getElementById("modalType").textContent = button.dataset.type;
+            document.getElementById("modalCity").textContent = button.dataset.city;
+            document.getElementById("modalLocation").textContent = button.dataset.location;
+            document.getElementById("modalOwnership").textContent = button.dataset.ownership;
+            document.getElementById("modalFurnish").textContent = button.dataset.furnish;
+            document.getElementById("modalAge").textContent = button.dataset.age;
+            document.getElementById("modalBed").textContent = button.dataset.bed;
+            document.getElementById("modalBath").textContent = button.dataset.bath;
+            document.getElementById("modalBalcony").textContent = button.dataset.balcony;
+            document.getElementById("modalFloor").textContent = button.dataset.floor;
+            document.getElementById("modalTotalFloor").textContent = button.dataset.totalfloor;
+            document.getElementById("modalPrice").textContent = button.dataset.price;
+            document.getElementById("modalArea").textContent = button.dataset.area;
+            document.getElementById('modalImg').src = button.dataset.img;
+            document.getElementById("messageSellerBtn").href = `/start_chat/${button.dataset.id}`;
+
+
+            // --- Amenities ---
+            const amenitiesContainer = document.getElementById("modalAmenities");
+            amenitiesContainer.innerHTML = ""; // clear previous
+            if(button.dataset.amenities && button.dataset.amenities !== "N/A"){
+              button.dataset.amenities.split(", ").forEach(item => {
+                const span = document.createElement("span");
+                span.className = "badge bg-info me-1"; // Bootstrap pill style
+                span.textContent = item;
+                amenitiesContainer.appendChild(span);
+              });
+            }
+
+            // --- Secondary Tags ---
+            const tagsContainer = document.getElementById("modalTags");
+            tagsContainer.innerHTML = ""; // clear previous
+            if(button.dataset.tags && button.dataset.tags !== "N/A"){
+              button.dataset.tags.split(", ").forEach(tag => {
+                const span = document.createElement("span");
+                span.className = "badge bg-secondary me-1"; // pill style
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+              });
+            }
+
+            modal.classList.add("active");
+          });
+        });
+
+        closeBtn.addEventListener("click", () => modal.classList.remove("active"));
+        modal.addEventListener("click", e => {
+          if (e.target === modal) modal.classList.remove("active");
+        });
+      });
+    </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const hearts = document.querySelectorAll(".favorite-heart");
+
+      hearts.forEach(heart => {
+        // Check sessionStorage to mark favorited hearts
+        const propId = heart.dataset.id;
+        if (localStorage.getItem(`fav_${propId}`) === "true") {
+          heart.classList.add("favorited");
+        }
+
+        heart.addEventListener("click", () => {
+          const isFav = heart.classList.toggle("favorited");
+
+          // Save to localStorage (or call Flask route via fetch/AJAX)
+          localStorage.setItem(`fav_${propId}`, isFav);
+
+          // Optional: call Flask to store in session
+          fetch(`/toggle_favorite/${propId}`).catch(err => console.error(err));
+        });
+      });
+    });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const searchInput = document.getElementById("search_name");
+    const suggestions = document.getElementById("search_suggestions");
+    const citySelect = document.getElementById("city");
+    const locationSelect = document.getElementById("location");
+    let selectedIndex = -1; // for arrow key navigation
+
+    function fetchSuggestions(q) {
+        const city = citySelect.value;
+        const location = locationSelect.value;
+
+        if (!q) {
+            suggestions.innerHTML = "";
+            return;
+        }
+
+        fetch(`/property_search?q=${q}&city=${city}&location=${location}`)
+            .then(res => res.json())
+            .then(data => {
+                suggestions.innerHTML = "";
+                data.forEach((name, i) => {
+                    const li = document.createElement("li");
+                    li.textContent = name;
+                    li.classList.add("list-group-item", "list-group-item-action");
+                    li.dataset.index = i;
+                    li.addEventListener("click", () => {
+                        searchInput.value = name;
+                        suggestions.innerHTML = "";
+                        searchInput.form.submit(); // submit form
+                    });
+                    suggestions.appendChild(li);
+                });
+                selectedIndex = -1;
+            });
+    }
+
+    searchInput.addEventListener("input", () => fetchSuggestions(searchInput.value));
+
+    searchInput.addEventListener("keydown", (e) => {
+        const items = suggestions.querySelectorAll("li");
+        if (!items.length) return;
+
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            selectedIndex = (selectedIndex + 1) % items.length;
+            updateHighlight(items);
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+            updateHighlight(items);
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (selectedIndex >= 0) {
+                const selected = items[selectedIndex];
+                searchInput.value = selected.textContent;
+                suggestions.innerHTML = "";
+                searchInput.form.submit(); // submit form
+            }
+        }
+    });
+
+    function updateHighlight(items) {
+        items.forEach((li, idx) => {
+            li.classList.toggle("active", idx === selectedIndex);
+        });
+    }
+
+    // Hide suggestions when clicking outside
+    document.addEventListener("click", function(e) {
+        if (!searchInput.contains(e.target) && !suggestions.contains(e.target)) {
+            suggestions.innerHTML = "";
+        }
+    });
+});
+</script>
+
+
+<script>
+document.querySelectorAll('.amenity').forEach(item => {
+  item.addEventListener('click', function() {
+    this.classList.toggle('selected');
+  });
+});
+
+document.getElementById('applyAmenities').addEventListener('click', function() {
+  const selected = Array.from(document.querySelectorAll('.amenity.selected'))
+    .map(el => el.getAttribute('data-value'));
+
+  const url = new URL(window.location.href);
+
+  // Clear existing amenities in URL
+  url.searchParams.delete('amenities');
+
+  // Add selected amenities
+  selected.forEach(a => url.searchParams.append('amenities', a));
+
+  // Reset pagination
+  url.searchParams.set('page', 1);
+
+  // Reload with updated filters
+  window.location.href = url.toString();
+});
+</script>
+
+
+<script>
+    // Non-linear slider functions
+    function sliderToValue(sliderVal, min, max, exponent=2) {
+        let t = sliderVal / 1000;
+        return Math.round(min + (max - min) * Math.pow(t, exponent));
+    }
+
+    function valueToSlider(value, min, max, exponent=2) {
+        let t = (value - min) / (max - min);
+        return Math.round(Math.pow(t, 1/exponent) * 1000);
+    }
+
+    // Price slider
+    const priceSlider = document.getElementById("priceSlider");
+    const priceInput = document.getElementById("priceInput");
+    const priceValue = document.getElementById("priceValue");
+    const minPrice = parseFloat({{ min_price }});
+    const maxPrice = parseFloat({{ max_price }});
+
+    priceSlider.addEventListener("input", () => {
+        let val = sliderToValue(priceSlider.value, minPrice, maxPrice, 5);
+        priceInput.value = val;
+        priceValue.textContent = val;
+    });
+    priceInput.addEventListener("input", () => {
+        let val = Math.max(minPrice, Math.min(maxPrice, priceInput.value));
+        priceSlider.value = valueToSlider(val, minPrice, maxPrice, 2);
+        priceValue.textContent = val;
+    });
+
+    // Area slider
+    const areaSlider = document.getElementById("areaSlider");
+    const areaInput = document.getElementById("areaInput");
+    const areaValue = document.getElementById("areaValue");
+    const minArea = parseFloat({{ min_area }});
+    const maxArea = parseFloat({{ max_area }});
+
+    areaSlider.addEventListener("input", () => {
+        let val = sliderToValue(areaSlider.value, minArea, maxArea, 10); // slower start
+        areaInput.value = val;
+        areaValue.textContent = val;
+    });
+    areaInput.addEventListener("input", () => {
+        let val = Math.max(minArea, Math.min(maxArea, areaInput.value));
+        areaSlider.value = valueToSlider(val, minArea, maxArea, 3);
+        areaValue.textContent = val;
+    });
+
+    // Apply Price & Area Filter Button
+    const applyBtn = document.getElementById("applyPriceAreaFilter");
+    applyBtn.addEventListener("click", () => {
+        const selectedPrice = priceInput.value;
+        const selectedArea = areaInput.value;
+
+        const params = new URLSearchParams(window.location.search);
+
+        // Set min/max for price and area
+        params.set("min_price", minPrice);
+        params.set("max_price", selectedPrice);
+        params.set("min_area", minArea);
+        params.set("max_area", selectedArea);
+
+        // Redirect with updated query params
+        window.location.search = params.toString();
+    });
+</script>
+
+
+     
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

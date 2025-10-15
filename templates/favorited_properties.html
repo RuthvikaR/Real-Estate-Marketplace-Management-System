@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorited Properties</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/favorited_properties.css') }}">
+
+</head>
+<body>
+  <div class="btn-home-container">
+    <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="{{ url_for('property_listings') }}" class="btn-home"><i class="fa-solid fa-list"></i> Property Listings</a>
+  </div>
+
+
+  <div class="container">
+    <h3 class="mb-4">Favorited Properties</h3>
+ 
+    {% if properties %}
+      {% for prop in properties %}
+          <div class="card mb-3 shadow-sm property-card position-relative">
+            <!-- Heart Icon -->
+            <span class="favorite-heart" data-id="{{ prop.property_id }}">&#9829;</span>
+
+            <div class="row g-0">
+              <!-- Left: Thumbnail -->
+              <div class="col-md-2">
+                {% set images = ['img1.png', 'img2.png', 'img3.png', 'img4.png', 'img5.png'] %}
+                {% set img_file = images | random %}
+                <img src="{{ url_for('static', filename='images/' ~ img_file) }}"
+                    alt="Property Image"
+                    class="property-thumb">
+              </div>
+
+              <!-- Right: Details -->
+              <div class="col-md-10">
+                <div class="card-body">
+                  <h5 class="card-title">#{{ prop.property_id }} | {{ prop.prop_name }}</h5>
+                  <p class="card-text text-muted mb-1">
+                    {{ prop.property_type }} | {{ prop.location }} | {{ prop.city }}
+                  </p>
+
+                  <div class="row mb-2">
+                    <div class="col-md-6">
+                      <strong>Price (Min–Max)</strong><br>
+                      ₹{{ prop.min_price_lakh }} – {{ prop.max_price_lakh }} Lakh
+                    </div>
+                    <div class="col-md-6">
+                      <strong>Area (Min–Max)</strong><br>
+                      {{ prop.min_area_sqft }} – {{ prop.max_area_sqft }} sqft
+                    </div>
+                  </div>
+
+                  {% if prop.secondary_tags_list() %}
+                    <div class="mb-2">
+                      <strong>Tags:</strong>
+                      {% for tag in prop.secondary_tags_list() %}
+                        <span class="badge bg-secondary">{{ tag }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                  
+                  {% set images = ['img1.png', 'img2.png', 'img3.png', 'img4.png', 'img5.png'] %}
+                  {% set img_file = images | random %}
+                  <button class="btn btn-primary btn-sm view-details"
+                          data-id="{{ prop.property_id }}"
+                          data-name="{{ prop.prop_name }}"
+                          data-type="{{ prop.property_type }}"
+                          data-city="{{ prop.city }}"
+                          data-location="{{ prop.location }}"
+                          data-bed="{{ prop.bedroom_num }}"
+                          data-bath="{{ prop.bathroom_num }}"
+                          data-balcony="{{ prop.balcony_num }}"
+                          data-floor="{{ prop.floor_num }}"
+                          data-totalfloor="{{ prop.total_floor }}"
+                          data-price="{{ prop.min_price_lakh }} - {{ prop.max_price_lakh }}"
+                          data-area="{{ prop.min_area_sqft }} - {{ prop.max_area_sqft }}"
+                          data-age="{{ prop.property_age.label if prop.property_age else 'N/A' }}"
+                          data-furnish="{{ prop.property_furnish.label if prop.property_furnish else 'N/A' }}"
+                          data-ownership="{{ prop.ownership.label if prop.ownership else 'N/A' }}"
+                          data-amenities="{{ ', '.join(prop.amenity_labels()) if prop.amenity_labels() else 'N/A' }}"
+                          data-img="{{ url_for('static', filename='images/' ~ img_file) }}"
+                          data-tags="{{ ', '.join(prop.secondary_tags_list()) if prop.secondary_tags_list() else 'N/A' }}">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>You have not favorited any properties yet.</p>
+      {% endif %}
+    </main>
+
+    <!-- 🩵 POPUP MODAL -->
+    <div id="propertyModal" class="modal-overlay">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+
+
+        <!-- Property Info -->
+        <div class="modal-info">
+          <h4 id="modalTitle"></h4>
+          <img id="modalImg" src="" alt="Property Image" class="modal-img">
+          {% if user_role in ['buyer', 'both'] %}
+              <a id="messageSellerBtn" href="#" class="btn btn-primary">
+                Message Seller
+              </a>
+          {% endif %} 
+             
+          <p><strong>Type:</strong> <span id="modalType"></span></p>
+          <p><strong>City:</strong> <span id="modalCity"></span></p>
+          <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+          <p><strong>Ownership:</strong> <span id="modalOwnership"></span></p>
+          <p><strong>Furnishing:</strong> <span id="modalFurnish"></span></p>
+          <p><strong>Age:</strong> <span id="modalAge"></span></p>
+          <p><strong>Bedrooms:</strong> <span id="modalBed"></span></p>
+          <p><strong>Bathrooms:</strong> <span id="modalBath"></span></p>
+          <p><strong>Balconies:</strong> <span id="modalBalcony"></span></p>
+          <p><strong>Floor:</strong> <span id="modalFloor"></span> / <span id="modalTotalFloor"></span></p>
+          <p><strong>Price Range:</strong> ₹<span id="modalPrice"></span> Lakh</p>
+          <p><strong>Area Range:</strong> <span id="modalArea"></span> sqft</p>
+          
+          <p><strong>Amenities:</strong> 
+            <span id="modalAmenities" class="badge-container"></span>
+          </p>
+          
+          <p><strong>Tags:</strong> 
+            <span id="modalTags" class="badge-container"></span>
+          </p>
+
+          <hr>
+          <h5>Description</h5>
+          <p>Description of the property.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 💫 Modal Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const modal = document.getElementById("propertyModal");
+        const closeBtn = modal.querySelector(".close-btn");
+        const modalImg = document.getElementById("modalImg");
+
+        document.querySelectorAll(".view-details").forEach(button => {
+          button.addEventListener("click", () => {
+            document.getElementById("modalTitle").textContent = `#${button.dataset.id} | ${button.dataset.name}`;
+            document.getElementById("modalType").textContent = button.dataset.type;
+            document.getElementById("modalCity").textContent = button.dataset.city;
+            document.getElementById("modalLocation").textContent = button.dataset.location;
+            document.getElementById("modalOwnership").textContent = button.dataset.ownership;
+            document.getElementById("modalFurnish").textContent = button.dataset.furnish;
+            document.getElementById("modalAge").textContent = button.dataset.age;
+            document.getElementById("modalBed").textContent = button.dataset.bed;
+            document.getElementById("modalBath").textContent = button.dataset.bath;
+            document.getElementById("modalBalcony").textContent = button.dataset.balcony;
+            document.getElementById("modalFloor").textContent = button.dataset.floor;
+            document.getElementById("modalTotalFloor").textContent = button.dataset.totalfloor;
+            document.getElementById("modalPrice").textContent = button.dataset.price;
+            document.getElementById("modalArea").textContent = button.dataset.area;
+            document.getElementById('modalImg').src = button.dataset.img;
+
+            // --- Amenities ---
+            const amenitiesContainer = document.getElementById("modalAmenities");
+            amenitiesContainer.innerHTML = ""; // clear previous
+            if(button.dataset.amenities && button.dataset.amenities !== "N/A"){
+              button.dataset.amenities.split(", ").forEach(item => {
+                const span = document.createElement("span");
+                span.className = "badge bg-info me-1"; // Bootstrap pill style
+                span.textContent = item;
+                amenitiesContainer.appendChild(span);
+              });
+            }
+
+            // --- Secondary Tags ---
+            const tagsContainer = document.getElementById("modalTags");
+            tagsContainer.innerHTML = ""; // clear previous
+            if(button.dataset.tags && button.dataset.tags !== "N/A"){
+              button.dataset.tags.split(", ").forEach(tag => {
+                const span = document.createElement("span");
+                span.className = "badge bg-secondary me-1"; // pill style
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+              });
+            }
+
+            modal.classList.add("active");
+          });
+        });
+
+        closeBtn.addEventListener("click", () => modal.classList.remove("active"));
+        modal.addEventListener("click", e => {
+          if (e.target === modal) modal.classList.remove("active");
+        });
+      });
+    </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const hearts = document.querySelectorAll(".favorite-heart");
+
+      hearts.forEach(heart => {
+        // Check sessionStorage to mark favorited hearts
+        const propId = heart.dataset.id;
+        if (localStorage.getItem(`fav_${propId}`) === "true") {
+          heart.classList.add("favorited");
+        }
+
+        heart.addEventListener("click", () => {
+          const isFav = heart.classList.toggle("favorited");
+
+          // Save to localStorage (or call Flask route via fetch/AJAX)
+          localStorage.setItem(`fav_${propId}`, isFav);
+
+          // Optional: call Flask to store in session
+          fetch(`/toggle_favorite/${propId}`).catch(err => console.error(err));
+        });
+      });
+    });
+    </script>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

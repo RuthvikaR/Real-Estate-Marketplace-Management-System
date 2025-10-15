@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Property Approvals</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/property_approvals.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="btn-home-container">
+        <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+    </div>
+<div class="seller-container">
+    <h1>Pending Property Approvals</h1>
+
+    {% if properties %}
+    <table class="seller-table">
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Type</th>
+            <th>Price Range (Lakh)</th>
+            <th>Area Range (Sqft)</th>
+            <th>Seller ID</th>
+            <th>Actions</th>
+        </tr>
+        {% for p in properties %}
+        <tr>
+            <td>{{ p.prop_name }}</td>
+            <td>{{ p.city }}</td>
+            <td>{{ p.property_type }}</td>
+            <td>{{ p.min_price_lakh }} - {{ p.max_price_lakh }}</td>
+            <td>{{ p.min_area_sqft }} - {{ p.max_area_sqft }}</td>
+            <td>{{ p.seller_id }}</td>
+            <td>
+                <form method="POST" style="display:inline;">
+                    <input type="hidden" name="property_id" value="{{ p.property_id }}">
+                    <button type="submit" name="action" value="approve">Approve</button>
+                </form>
+                <form method="POST" style="display:inline;">
+                    <input type="hidden" name="property_id" value="{{ p.property_id }}">
+                    <button type="submit" name="action" value="reject">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p style="text-align:center;">No properties pending approval.</p>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="btn-home-container">
+        <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+    </div>
+    <header>
+        <h1 class="dashboard-title">Select Analytics</h1>
+        <p class="subtitle">Choose a criteria to explore and analyze</p>
+    </header>
+
+    <div class="card-grid">
+        <a href="{{ url_for('user_analytics') }}" class="card">
+            <div class="icon-circle"><i class="fas fa-city"></i></div>
+            <p>User Analytics</p>
+        </a>   
+        <a href="{{ url_for('property_analytics') }}" class="card">
+            <div class="icon-circle"><i class="fas fa-city"></i></div>
+            <p>Property Analytics</p>
+        </a>  
+    </div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compare Properties</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compare_properties.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="btn-home-container">
+        <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="{{ url_for('property_listings') }}" class="btn-home"><i class="fa-solid fa-list"></i> Property Listings</a>
+    </div>
+<div class="compare-container">
+    <h1>Compare Properties</h1>
+
+    <div class="compare-form">
+        <div class="autocomplete-container">
+            <input type="text" id="property1-input" placeholder="Type Property 1..." autocomplete="off">
+            <div class="autocomplete-list" id="property1-list"></div>
+        </div>
+
+        <div class="autocomplete-container">
+            <input type="text" id="property2-input" placeholder="Type Property 2..." autocomplete="off">
+            <div class="autocomplete-list" id="property2-list"></div>
+        </div>
+    </div>
+
+    <table class="compare-table" id="compare-table">
+        <thead>
+            <tr>
+                <th>Aspect</th>
+                <th>Property 1</th>
+                <th>Property 2</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be dynamically inserted by JS -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+const aspects = [
+    {label: "Property Type", key: "property_type"},
+    {label: "City", key: "city"},
+    {label: "Location", key: "location"},
+    {label: "Bedrooms", key: "bedroom_num"},
+    {label: "Bathrooms", key: "bathroom_num"},
+    {label: "Balconies", key: "balcony_num"},
+    {label: "Floor / Total Floors", key: ["floor_num","total_floor"]},
+    {label: "Price Range (Lakh)", key: ["min_price_lakh","max_price_lakh"]},
+    {label: "Area Range (sqft)", key: ["min_area_sqft","max_area_sqft"]},
+    {label: "Ownership", key: "ownership"},
+    {label: "Age", key: "age"},
+    {label: "Furnishing", key: "furnishing"},
+    {label: "Amenities", key: "amenities"},
+    {label: "Secondary Tags", key: "secondary_tags"}
+];
+
+const tableBody = document.querySelector("#compare-table tbody");
+
+let prop1Data = null;
+let prop2Data = null;
+let propertiesList = [];
+
+// Fetch all properties for autocomplete
+async function loadPropertiesList() {
+    const res = await fetch("/api/properties_list");
+    propertiesList = await res.json();
+}
+loadPropertiesList();
+
+// Fetch full property details
+async function fetchProperty(id) {
+    if (!id) return null;
+    const res = await fetch(`/api/property/${id}`);
+    return await res.json();
+}
+
+// Render comparison table
+function renderTable() {
+    tableBody.innerHTML = "";
+    aspects.forEach(a => {
+        const row = document.createElement("tr");
+        const labelCell = document.createElement("td");
+        labelCell.textContent = a.label;
+        row.appendChild(labelCell);
+
+        [prop1Data, prop2Data].forEach(prop => {
+            const cell = document.createElement("td");
+            if (!prop) {
+                cell.textContent = "-";
+            } else {
+                if (Array.isArray(a.key)) {
+                    cell.textContent = a.key.map(k => prop[k] || "-").join("/");
+                } else if (Array.isArray(prop[a.key])) {
+                    cell.textContent = prop[a.key].join(", ");
+                } else {
+                    cell.textContent = prop[a.key] || "-";
+                }
+            }
+            row.appendChild(cell);
+        });
+
+        tableBody.appendChild(row);
+    });
+}
+
+// Autocomplete setup
+function setupAutocomplete(inputId, listId, callback) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+
+    input.addEventListener("input", () => {
+        const val = input.value.toLowerCase();
+        list.innerHTML = "";
+        if (!val || !propertiesList.length) return;
+
+        const matches = propertiesList.filter(p => p.name.toLowerCase().includes(val));
+        matches.forEach(p => {
+            const div = document.createElement("div");
+            div.textContent = `${p.name} (${p.city})`;
+            div.dataset.id = p.id;
+            div.addEventListener("click", async () => {
+                input.value = div.textContent;
+                list.innerHTML = "";
+                const data = await fetchProperty(p.id);
+                callback(data);
+            });
+            list.appendChild(div);
+        });
+    });
+
+    // Close list when clicking outside
+    document.addEventListener("click", e => {
+        if (!input.contains(e.target) && !list.contains(e.target)) {
+            list.innerHTML = "";
+        }
+    });
+}
+
+// Enable autocomplete
+setupAutocomplete("property1-input", "property1-list", data => { prop1Data = data; renderTable(); });
+setupAutocomplete("property2-input", "property2-list", data => { prop2Data = data; renderTable(); });
+
+// Optional: keyboard navigation
+function enableKeyboardNavigation(inputId, listId, callback) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+    let currentFocus = -1;
+
+    input.addEventListener("keydown", (e) => {
+        const items = list.querySelectorAll("div");
+        if (!items.length) return;
+
+        if (e.key === "ArrowDown") currentFocus++;
+        else if (e.key === "ArrowUp") currentFocus--;
+        else if (e.key === "Enter") {
+            e.preventDefault();
+            if (currentFocus > -1) items[currentFocus].click();
+        }
+
+        function addActive(items) {
+            removeActive(items);
+            if (currentFocus >= items.length) currentFocus = 0;
+            if (currentFocus < 0) currentFocus = items.length - 1;
+            items[currentFocus].classList.add("autocomplete-active");
+        }
+        function removeActive(items) { items.forEach(item => item.classList.remove("autocomplete-active")); }
+
+        addActive(items);
+    });
+}
+
+// Add keyboard support
+enableKeyboardNavigation("property1-input", "property1-list", data => { prop1Data = data; renderTable(); });
+enableKeyboardNavigation("property2-input", "property2-list", data => { prop2Data = data; renderTable(); });
+
+// Style for active item
+const style = document.createElement('style');
+style.innerHTML = `
+.autocomplete-active { background: rgba(0,131,176,0.5); }
+`;
+document.head.appendChild(style);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+/* ---------------- Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------------- Body & Background ---------------- */
+body {
+  min-height: 100vh;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #000000, #0e0433, #10004c);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.02);
+  pointer-events: none;
+}
+
+/* ---------------- Container ---------------- */
+.seller-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------------- Header ---------------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+#addListingBtn {
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #889cff, #2b2677);
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#addListingBtn:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: linear-gradient(90deg, #2b2677, #889cff);
+}
+
+/* ---------------- Forms ---------------- */
+.add-property-form,
+.edit-form-row form {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.25);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  position: relative; /* needed for absolute positioning */
+}
+
+/* Inputs & selects */
+.add-property-form input,
+.add-property-form select,
+.edit-form-row input,
+.edit-form-row select {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #fff;
+  max-width: 100%;
+}
+
+/* Submit Button: stays bottom-right */
+.add-property-form button,
+.edit-form-row button {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  padding: 10px 25px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #889cff, #2b2677);
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  max-width: 200px;
+}
+
+.add-property-form button:hover,
+.edit-form-row button:hover {
+  background: linear-gradient(90deg, #2b2677, #889cff);
+  transform: translateY(-2px);
+}
+
+
+/* ---------------- Table ---------------- */
+.seller-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.seller-table th,
+.seller-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.seller-table th {
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: bold;
+}
+
+.edit-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #889cff, #2b2677);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.edit-btn:hover {
+  background: linear-gradient(90deg, #2b2677, #889cff);
+}
+
+.sold-btn {
+  background: linear-gradient(90deg, #28a745, #1e7e34);
+}
+
+.sold-btn:hover {
+  background: linear-gradient(90deg, #1e7e34, #28a745);
+}
+
+.no-listings {
+  font-style: italic;
+  color: #ccc;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ---------------- Amenities & Tags ---------------- */
+.amenities-section {
+  margin-top: 15px;
+  grid-column: span 4;          /* take full width of form grid */
+}
+
+.amenity-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Each amenity / tag */
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+/* Hover effect */
+.amenity-item:hover {
+  background: linear-gradient(90deg, #889cff, #2b2677);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+/* Checked / selected state */
+.amenity-item input:checked + span,
+.amenity-item input:checked {
+  background: #002e60;
+  color: #fff;
+  border-color: #0056b3;
+}
+
+/* Optional smooth transition */
+.amenity-item,
+.amenity-item input:checked + span {
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px) {
+  .add-property-form,
+  .edit-form-row form {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .add-property-form,
+  .edit-form-row form {
+    grid-template-columns: 1fr; /* single column on very small screens */
+  }
+}
+
+
+/* Form grid spacing */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px; /* spacing between columns and rows */
+}
+
+/* Extra spacing for individual inputs and selects */
+.add-property-form input,
+.add-property-form select,
+.edit-form-row input,
+.edit-form-row select {
+  margin-bottom: 10px; /* vertical spacing */
+}
+
+/* Optional: make submit button align nicely */
+.add-property-form button,
+.edit-form-row button {
+  width: auto; /* shrink to content */
+  padding: 8px 16px;
+  align-self: start; /* aligns with left/top of form grid */
+}
+
+
+/* Input placeholder text */
+.add-property-form input::placeholder,
+.edit-form-row input::placeholder {
+  color: #ffffff;      /* change to desired color */
+  opacity: 1;       /* ensures visibility in most browsers */
+}
+
+/* For select dropdown "placeholder" (empty option) */
+.add-property-form select option[value=""],
+.edit-form-row select option[value=""] {
+  color: #ffffff;      /* lighter/different color for placeholder */
+}
+
+/* Ensure selected option text is normal color */
+.add-property-form select,
+.edit-form-row select {
+  color: #ffffff;      /* text color when selected */
+}
+
+/* Optional: when no option is selected, use placeholder color */
+.add-property-form select:invalid,
+.edit-form-row select:invalid {
+  color: #ffffff;
+}
+
+
+
+
+
+
+
+/* Placeholder for select (first empty option) */
+.add-property-form select option[value=""],
+.edit-form-row select option[value=""] {
+  color: #000000; /* light gray for placeholder */
+}
+
+/* Selected option text color */
+.add-property-form select,
+.edit-form-row select {
+  color: #000000;            /* text color for selected option */
+  background: rgba(62, 62, 62, 0.547); /* optional darkish background */
+}
+
+/* Optional: change dropdown arrow color in WebKit browsers */
+.add-property-form select::-ms-expand,
+.edit-form-row select::-ms-expand {
+  color: #ffffff;
+}
+
+/* Input placeholders (for input[list]) */
+.add-property-form input::placeholder,
+.edit-form-row input::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Ensure the placeholder disappears when typing */
+.add-property-form input:focus::placeholder,
+.edit-form-row input:focus::placeholder {
+  color: #000000;
+}
+
+
+
+/* Container for buttons */
+.btn-home-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px; /* space between buttons */
+}
+
+/* Buttons */
+.btn-home {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #889cff, #2b2677);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-home:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, #2b2677, #889cff);
+    color: #fff;
+}

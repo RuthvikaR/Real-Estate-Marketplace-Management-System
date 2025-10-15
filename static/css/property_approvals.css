@@ -1,0 +1,166 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* BODY */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #04012f, #0d003b, #110037);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+}
+
+/* MAIN CONTAINER */
+.seller-container {
+  width: 95%;
+  max-width: 1200px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* TITLE */
+.seller-container h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  background: linear-gradient(90deg, #ffffff, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* TABLE STYLES */
+.seller-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.seller-table th,
+.seller-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seller-table th {
+  background: rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.seller-table tr:hover {
+  background: rgba(0, 188, 212, 0.1);
+}
+
+/* BUTTONS */
+/* Table cell buttons container */
+td form {
+  display: inline-block;
+  margin: 0 5px; /* space between buttons */
+}
+
+/* Approve button */
+td form button[name="action"][value="approve"] {
+  background-color: #00741b; /* green */
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+td form button[name="action"][value="approve"]:hover {
+  background-color: #218838; /* darker green on hover */
+}
+
+/* Reject button */
+td form button[name="action"][value="reject"] {
+  background-color: #a60011; /* red */
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+td form button[name="action"][value="reject"]:hover {
+  background-color: #c82333; /* darker red on hover */
+}
+
+
+
+/* NO PROPERTIES MESSAGE */
+.seller-container p {
+  text-align: center;
+  padding: 20px;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* FADE-IN ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .seller-container {
+    padding: 1rem;
+  }
+
+  .seller-table th,
+  .seller-table td {
+    padding: 10px 8px;
+  }
+}
+
+
+
+/* Container for buttons */
+.btn-home-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px; /* space between buttons */
+}
+
+/* Buttons */
+.btn-home {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #889cff, #2b2677);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-home:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, #2b2677, #889cff);
+    color: #fff;
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seller Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/seller_profile.css') }}">
+</head>
+<body>
+    <h2>Seller Settings</h2>
+    <form method="POST" action="/settings">
+        <label>Full Name:</label>
+        <input type="text" name="full_name" value="{{ user.full_name }}"><br><br>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ user.phone }}"><br><br>
+
+        <label>New Password:</label>
+        <input type="password" name="password"><br><br>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>

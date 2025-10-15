@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Buyer Messages</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+</head>
+<body>
+  <div class="btn-home-container">
+    <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+  </div>
+<div class="container-fluid">
+  <h3 class="mt-3">Buyer Messages</h3>
+  <div class="chat-container">
+    <div class="conversation-list" id="conversationList"></div>
+    <div class="chat-pane">
+      <div id="chatHeader" class="p-3 border-bottom"><strong>Select a conversation</strong></div>
+      <div id="messages" class="messages"></div>
+      <div class="input-area">
+        <input id="messageText" class="form-control" placeholder="Type a message...">
+        <button id="sendBtn" class="btn btn-primary ms-2">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentConversation = null;
+let currentUserId = {{ user_id|tojson }};
+const openConv = {{ open_conversation_id|tojson }};
+
+async function loadConversations() {
+  const res = await fetch("/api/conversations");
+  const data = await res.json();
+  const list = document.getElementById("conversationList");
+  list.innerHTML = "";
+  data.forEach(c => {
+    const el = document.createElement("div");
+    el.className = "conversation-item";
+    el.textContent = `${c.other_user_name} — ${c.property_name}`;
+    el.onclick = () => openConversation(c.conversation_id, c.other_user_name);
+    list.appendChild(el);
+  });
+  if (openConv) openConversation(openConv);
+}
+
+async function openConversation(id, name) {
+  currentConversation = id;
+  document.getElementById("chatHeader").innerHTML = `<strong>${name}</strong>`;
+  await loadMessages(id);
+}
+
+async function loadMessages(id) {
+  const res = await fetch(`/api/messages/${id}`);
+  const json = await res.json();
+  const container = document.getElementById("messages");
+  container.innerHTML = "";
+  json.messages.forEach(m => {
+    const row = document.createElement("div");
+    row.className = "message-row";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble " + (m.sender_id === json.current_user_id ? "from-me" : "from-them");
+    bubble.textContent = m.message;
+    row.appendChild(bubble);
+    container.appendChild(row);
+  });
+  container.scrollTop = container.scrollHeight;
+}
+
+document.getElementById("sendBtn").onclick = async () => {
+  const text = document.getElementById("messageText").value.trim();
+  if (!text || !currentConversation) return;
+  const res = await fetch("/api/send_message", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversation_id: currentConversation, message: text })
+  });
+  if (res.ok) {
+    document.getElementById("messageText").value = "";
+    await loadMessages(currentConversation);
+  }
+};
+
+setInterval(() => {
+  if (currentConversation) loadMessages(currentConversation);
+}, 2000);
+
+loadConversations();
+</script>
+</body>
+</html>

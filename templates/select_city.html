@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select City</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="btn-home-container">
+  <a href="{{ url_for('home') }}" class="btn-home"><i class="fa-solid fa-house"></i> Home</a>
+</div>
+    
+    <header>
+        <h1 class="dashboard-title">Select a City</h1>
+        <p class="subtitle">Choose a city to explore its properties</p>
+    </header>
+
+    <div class="card-grid">
+        {% for city_name in cities %}
+        <a href="{{ url_for('interactive_map', city=city_name) }}" class="card">
+            <div class="icon-circle"><i class="fas fa-city"></i></div>
+            <p>{{ city_name }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</body>
+</html>

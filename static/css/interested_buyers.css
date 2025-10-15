@@ -1,0 +1,132 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}   
+
+/* Body */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #04021e, #10004c, #10004c);
+  color: #fff;
+  padding: 20px;
+}
+
+/* ===== INTERESTED BUYERS PAGE ===== */
+
+/* Page Container */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  color: #fff;
+}
+
+/* Page Title */
+h3 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg, #ffffff, #d4d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+
+}
+
+
+/* Card Styling (similar to property listings) */
+.card {
+  background: #ffffff;
+  color: #000;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+}
+
+/* Property Title */
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2b2677;
+  margin-bottom: 5px;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* Buyer List */
+.card ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 15px;
+}
+
+.card ul li {
+  display: inline-block;
+  background: rgba(136, 156, 255, 0.12);
+  border: 1px solid rgba(136, 156, 255, 0.3);
+  color: #2b2677;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 25px;
+  margin: 5px 8px 5px 0;
+  transition: all 0.2s ease;
+}
+
+.card ul li:hover {
+  background: rgba(136, 156, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Empty or no listings text */
+p {
+  color: #ccc;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+
+
+/* Container for buttons */
+.btn-home-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px; /* space between buttons */
+}
+
+/* Buttons */
+.btn-home {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #889cff, #2b2677);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-home:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, #2b2677, #889cff);
+    color: #fff;
+}

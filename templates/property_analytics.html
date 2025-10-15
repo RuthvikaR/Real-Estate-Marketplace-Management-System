@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Property Analytics</title>
+<!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/property_analytics.css') }}">
+<style>
+body { font-family: Arial; margin: 20px; }
+img { margin: 20px 0; max-width: 100%; border: 1px solid #ddd; border-radius: 8px; }
+</style>
+</head>
+<body>
+    <div class="btn-home-container">
+        <a href="/home" class="btn-home">&larr; Home</a>
+        <a href="/select_analytics" class="btn-home">&larr; Select Page</a>
+    </div>
+<h1>Property Analytics Dashboard</h1>
+
+<h2>Properties by City</h2>
+<img src="{{ url_for('static', filename='analytics/properties/properties_by_city.png') }}" alt="Properties by City">
+
+<h2>Properties by Type</h2>
+<img src="{{ url_for('static', filename='analytics/properties/properties_by_type.png') }}" alt="Properties by Type">
+
+<h2>Properties Approval Status</h2>
+<img src="{{ url_for('static', filename='analytics/properties/approval_status.png') }}" alt="Approval Status">
+
+<h2>Property Price Distribution</h2>
+<img src="{{ url_for('static', filename='analytics/properties/price_distribution.png') }}" alt="Price Distribution">
+
+<h2>Top 10 Most Common Amenities</h2>
+<img src="{{ url_for('static', filename='analytics/properties/top_amenities.png') }}" alt="Top Amenities">
+</body>
+</html>

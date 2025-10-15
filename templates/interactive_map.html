@@ -1,0 +1,52 @@
+<!-- templates/interactive_map.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ city }} Interactive Map</title>
+    <style>
+        html, body {
+            padding: 0;
+            margin: 0;
+            overflow:hidden;
+        }
+
+        .map-container {
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-size: 24px;
+            font-family: Arial, sans-serif;
+            z-index: 1000;
+        }
+
+        .folium-map {
+            height: 100%;
+            width: 100%;
+        }
+
+        iframe {
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="map-container">
+        <div class="map-overlay">{{ city }} - Interactive Real Estate Map</div>
+        <div class="folium-map">
+            {{ city_map | safe }}
+        </div>
+    </div>
+</body>
+</html>
